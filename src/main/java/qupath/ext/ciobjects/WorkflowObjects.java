@@ -68,8 +68,8 @@ public final class WorkflowObjects {
                             Map.of("Classifier", settings.classifier()), "runObjectClassifier(" + name + ")"));
                 var save = new FutureTask<>(() -> {
                     check(cancelled);
-                    if (gui.getProject() != project) throw new IllegalStateException("The active project changed.");
-                    var active = gui.getImageData();
+                    if (gui != null && gui.getProject() != project) throw new IllegalStateException("The active project changed.");
+                    var active = gui == null ? null : gui.getImageData();
                     boolean shown = active != null && entry.equals(project.getEntry(active));
                     if (shown && active.isChanged())
                         throw new IllegalStateException("Save the active image before classifying its objects.");
@@ -82,7 +82,7 @@ public final class WorkflowObjects {
                     }
                     return null;
                 });
-                Platform.runLater(save);
+                if (gui == null) save.run(); else Platform.runLater(save);
                 save.get();
                 records.add(Map.of("imageId", entry.getID(), "image", entry.getImageName(), "compatibleObjects", objects.size(),
                         "changedClasses", changed, "missingFeatures", missing));

@@ -17,7 +17,12 @@ public final class CIObjectClassifierExtension implements QuPathExtension {
 
     @Override public void installExtension(QuPathGUI gui) {
         var menu = gui.getMenu("Extensions>" + TITLE, true);
-        menu.setGraphic(icon(17));
+        var menuIcon = new javafx.scene.image.ImageView(new javafx.scene.image.Image(
+                CIObjectClassifierExtension.class.getResourceAsStream("workflow-step.png")));
+        menuIcon.setFitWidth(16);
+        menuIcon.setFitHeight(16);
+        menuIcon.setPreserveRatio(true);
+        menu.setGraphic(menuIcon);
         menu.getItems().setAll(
                 action("Apply Object Classifier…", () -> {
                     if (window == null) window = new ObjectClassifierWindow(gui);
