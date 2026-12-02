@@ -184,8 +184,9 @@ final class ObjectClassifierWindow {
             });
             reset.setSelected(old == null || old.resetExisting());
             require.setSelected(old == null || old.requireMeasurements());
-            var explanation = new Label("Train classifiers under Extensions › CI Object Classifier, or import an existing QuPath object-classifier JSON file.");
+            var explanation = new Label("Use a classifier trained in QuPath, or import a native object-classifier JSON file.");
             explanation.setWrapText(true);
+            explanation.setMinHeight(javafx.scene.layout.Region.USE_PREF_SIZE);
             body = new VBox(9, new Label("Project object classifier"), new HBox(8, classifiers, reload),
                     new HBox(8, importFile, exportFile), reset, require, explanation);
             reload(old == null ? null : old.classifier());

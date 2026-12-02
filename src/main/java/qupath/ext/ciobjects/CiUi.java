@@ -24,6 +24,15 @@ final class CiUi {
     static <T> Dialog<T> dialog() {
         var dialog = new Dialog<T>();
         dialog.setDialogPane(new DialogPane() {
+            @Override protected Node createButton(ButtonType type) {
+                var node = super.createButton(type);
+                if (node instanceof ButtonBase button) {
+                    decorate(button);
+                    ButtonBar.setButtonUniformSize(button, false);
+                }
+                return node;
+            }
+
             @Override protected Node createButtonBar() {
                 var control = super.createButtonBar();
                 if (control instanceof ButtonBar bar)
@@ -31,7 +40,6 @@ final class CiUi {
                 return control;
             }
         });
-        decorate(dialog.getDialogPane());
         return dialog;
     }
 
