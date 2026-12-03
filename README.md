@@ -1,6 +1,8 @@
 
 # QuPath CI Object Classifier
 
+[QuPath CI catalog and documentation](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/)
+
 Use native QuPath object classifiers from one CI workspace. This extension
 runs on QuPath 0.7.0 and works with existing project classifier JSON files,
 including single-measurement, trained and composite classifiers.
