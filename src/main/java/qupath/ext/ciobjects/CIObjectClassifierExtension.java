@@ -31,6 +31,7 @@ public final class CIObjectClassifierExtension implements QuPathExtension {
                 action("Train Object Classifier…", new ObjectClassifierCommand(gui)),
                 action("Create Single Measurement Classifier…", new SingleMeasurementClassificationCommand(gui)),
                 action("Create Composite Classifier…", new CreateCompositeClassifierCommand(gui)));
+        CiGuide.install(gui, menu);
     }
 
     @Override public String getName() { return TITLE; }

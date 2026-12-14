@@ -81,7 +81,7 @@ final class ObjectClassifierWindow {
         form.body.disableProperty().bind(busy);
         var footer = new HBox(8, stop, run);
         footer.setAlignment(Pos.CENTER_RIGHT);
-        var body = new VBox(12, heading, new HBox(10, choose, count), form.body, new Separator(), status, progress, footer);
+        var body = new VBox(12, new HBox(10, heading, CiGuide.help()), new HBox(10, choose, count), form.body, new Separator(), status, progress, footer);
         body.setPadding(new Insets(16));
         stage.setScene(new Scene(body, 600, 380));
         stage.setOnCloseRequest(e -> { if (busy.get()) e.consume(); });

@@ -1,4 +1,3 @@
-
 ---
 name: qupath-ci-object-classifier
 description: Apply a saved native QuPath object classifier to project annotations or detections.
@@ -19,3 +18,9 @@ classification of already existing compatible objects in the project entry.
 Input may be IMAGES, OBJECTS or MEASUREMENTS. Output ports are OBJECTS and
 MEASUREMENTS. The step writes classification.json with per-image counts.
 Connect it to CI Analysis or Export with the corresponding port.
+
+## Reference
+
+https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/extensions.html#object-classifier
+
+- OBJECT_CLASSIFIER (IMAGES, OBJECTS, MEASUREMENTS → OBJECTS, MEASUREMENTS) https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/workflow.html#step-object-classifier
